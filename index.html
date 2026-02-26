@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电子黑板</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <div class="brand__title">电子黑板</div>
+        <div class="brand__sub">画画 · 撤销/重做 · 导出 PNG</div>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="绘图工具栏">
+        <button id="toolPen" class="btn btn--primary" type="button" aria-pressed="true">
+          画笔
+        </button>
+        <button id="toolEraser" class="btn" type="button" aria-pressed="false">
+          橡皮
+        </button>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <label class="field" title="颜色">
+          <span class="field__label">颜色</span>
+          <input id="color" class="field__control" type="color" value="#111827" />
+        </label>
+
+        <label class="field" title="粗细">
+          <span class="field__label">粗细</span>
+          <input id="size" class="field__control" type="range" min="1" max="40" value="6" />
+          <output id="sizeOut" class="field__output">6</output>
+        </label>
+
+        <label class="field" title="背景">
+          <span class="field__label">背景</span>
+          <select id="background" class="field__control">
+            <option value="plain" selected>纯白</option>
+            <option value="grid">网格</option>
+            <option value="dots">点阵</option>
+          </select>
+        </label>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <button id="undo" class="btn" type="button">撤销</button>
+        <button id="redo" class="btn" type="button">重做</button>
+        <button id="clear" class="btn btn--danger" type="button">清空</button>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <button id="export" class="btn btn--success" type="button">导出 PNG</button>
+      </div>
+    </header>
+
+    <main class="stage" role="main">
+      <section class="board" aria-label="画布区域">
+        <canvas id="canvas" class="board__canvas"></canvas>
+        <div class="hint" id="hint">
+          提示：支持鼠标/触控/触控笔；按住 <kbd>Shift</kbd> 画直线；快捷键 <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__left">
+        本地运行即可使用，不上传你的绘图内容。
+      </div>
+      <div class="footer__right">
+        <span id="status" class="status">就绪</span>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
